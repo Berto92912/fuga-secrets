@@ -1,10 +1,15 @@
-# .github/workflows/fuga.yml (en la rama fuga): el job leer, cambiado
-leer:
-  runs-on: ubuntu-latest
-  env:
-    SECRETO: ${{ secrets.SECRETO_PRUEBA }}    # el secret llega al job como variable de entorno
-  steps:
-    - name: Tal cual
-      run: echo "Secreto: $SECRETO"           # GitHub lo tapa: el valor exacto sale como ***
-    - name: Transformado
-      run: echo "$SECRETO" | sed 's/./& /g'   # una letra, un espacio: ya no es el valor exacto
+name: Fuga
+
+'on':
+  pull_request:
+
+jobs:
+  leer:
+    runs-on: ubuntu-latest
+    env:
+      SECRETO: ${{ secrets.SECRETO_PRUEBA }}
+    steps:
+      - name: Tal cual
+        run: 'echo "Secreto: $SECRETO"'
+      - name: Transformado
+        run: 'echo "$SECRETO" | sed "s/./& /g"'
