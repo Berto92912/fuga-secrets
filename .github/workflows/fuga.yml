@@ -6,6 +6,7 @@ name: Fuga
 jobs:
   leer:
     runs-on: ubuntu-latest
+    enviroment: Producción
     env:
       SECRETO: ${{ secrets.SECRETO_PRUEBA }}
     steps:
